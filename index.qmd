@@ -1,0 +1,14 @@
+---
+title: "Example Lecture"
+---
+
+## Pedagogical Approach
+
+## Notebooks
+
+<!--
+Molab badge format:
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/<user>/<repo>/blob/main/notebooks/<notebook>.py)
+-->
+
+## Resources

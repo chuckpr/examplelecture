@@ -1,0 +1,6 @@
+AGENTS.md
+_site/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb
