@@ -12,3 +12,6 @@ Molab badge format:
 -->
 
 ## Resources
+
+- HuggingFace dataset with SAE latent values: [chuckpr/oxford-pets-clip-sae-latents](https://huggingface.co/datasets/chuckpr/oxford-pets-clip-sae-latents) (Hugging Face dataset)
+
