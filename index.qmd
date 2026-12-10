@@ -3,15 +3,23 @@ title: "Example Lecture"
 ---
 
 ## Pedagogical Approach
+The main idea of this lecture is simple: the internal representations (embeddings) of a deep neural network are a compressed version of the input. To find out which ideas are inside the embeddings, we need to decompress them. A sparse autoencoder learns to decompress, and rewarding sparsity pushes each latent to stand for a single concept.
+
+How I teach it:
+
+- **Start from what students know.** We begin with tabular data and a familiar `fit` / `predict` workflow, then ask what `X` is when the input is a protein sequence or an image.
+- **Show, don't tell.** Write working code in the presentation notebook.
+- Students test the ideas in class with real data on an exercise. In the exercise, students use real SAE latents from images of cats and dogs to check whether latents exist that measure "cat".
 
 ## Notebooks
 
-<!--
-Molab badge format:
-[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/<user>/<repo>/blob/main/notebooks/<notebook>.py)
--->
+**Lecture:** [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/chuckpr/examplelecture/blob/main/notebooks/lecture.py)
+
+**Exercise:** [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/chuckpr/examplelecture/blob/main/notebooks/exercise.py)
 
 ## Resources
 
 - HuggingFace dataset with SAE latent values: [chuckpr/oxford-pets-clip-sae-latents](https://huggingface.co/datasets/chuckpr/oxford-pets-clip-sae-latents) (Hugging Face dataset)
+- SAEs on a DNA model: [Interpreting Evo 2: Arc Institute's Next-Generation Genomic Foundation Model](https://www.goodfire.com/research/interpreting-evo-2) (Goodfire)
+- SAE features used to steer a language model: [Golden Gate Claude](https://www.anthropic.com/research/golden-gate-claude) (Anthropic)
 
