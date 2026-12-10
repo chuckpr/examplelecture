@@ -846,5 +846,19 @@ def _(mo):
     )
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.image("public/sae_stripes_latent.png", height=560),
+            mo.md(
+                '<div style="font-size:13px; color:#777;">Stevens, Chao, Berger-Wolf &amp; Su (2025). '
+                '<a href="https://arxiv.org/abs/2502.06755"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>.</div>'
+            ),
+        ],
+        align="center",
+    )
+
+
 if __name__ == "__main__":
     app.run()
