@@ -656,6 +656,25 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    mo.Html(
+        """
+    <div style="display:flex; flex-direction:column; justify-content:center; height:70vh; padding:0 8%;">
+      <blockquote style="border-left:6px solid #e67e22; margin:0; padding:0.2em 0 0.2em 1em; font-size:34px; line-height:1.4; color:#222;">
+        SAEs transform <b>dense, entangled</b> activation vectors into higher-dimensional
+        <b>sparse</b> representations in which each element likely corresponds to a
+        <b style="color:#b35c00;">distinct semantic concept</b>.
+      </blockquote>
+      <p style="margin:1.2em 0 0 1.2em; font-size:18px; color:#666;">
+        Stevens, Chao, Berger-Wolf &amp; Su (2025).
+        <a href="https://arxiv.org/abs/2502.06755"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>
+      </p>
+    </div>
+    """
+    )
+
+
+@app.cell(hide_code=True)
+def _(mo):
     _blue, _orange = "#4c78a8", "#f58518"
     _top, _h_big, _h_small, _bar = 150, 340, 70, 28
     _mid = _top + _h_big / 2
@@ -786,14 +805,9 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    _task = mo.md(r"""
-    ## Exercise: find the "cat" latent
+    _title = mo.md(r"""## Exercise: find the "cat" latent""")
 
-    [Oxford Pets CLIP SAE latents](https://huggingface.co/datasets/chuckpr/oxford-pets-clip-sae-latents)
-
-    <small>Images: [Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/) (Parkhi, Vedaldi, Zisserman & Jawahar, 2012).</small><br>
-    <small>SAE: Stevens, Chao, Berger-Wolf & Su (2025). [*Interpretable and Testable Vision Features via Sparse Autoencoders*](https://arxiv.org/abs/2502.06755). arXiv:2502.06755.</small>
-
+    _steps = mo.md(r"""
     1. Load the latents for a few hundred images.
     2. Join each image's label: `cat` or `dog`.
     3. For each latent, compare its activation on cats vs. dogs.
@@ -801,13 +815,12 @@ def _(mo):
     """)
 
     _code = mo.md(r"""
+    Data: [chuckpr/oxford-pets-clip-sae-latents](https://huggingface.co/datasets/chuckpr/oxford-pets-clip-sae-latents)
+
     ```python
     import polars as pl
-
     base = "hf://datasets/chuckpr/oxford-pets-clip-sae-latents/data"
-
     images = pl.read_parquet(f"{base}/images.parquet")
-
     latents = (
         pl.scan_parquet(f"{base}/latents/*.parquet")
         .filter(pl.col("image_id") < 500)
@@ -816,7 +829,21 @@ def _(mo):
     ```
     """)
 
-    mo.hstack([_task, _code], widths="equal", gap=3, align="center")
+    _refs = mo.md(r"""
+    <div style="font-size:13px; color:#777; line-height:1.4;">
+    Images: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet</a> (Parkhi, Vedaldi, Zisserman &amp; Jawahar, 2012).
+    SAE: Stevens, Chao, Berger-Wolf &amp; Su (2025). <a href="https://arxiv.org/abs/2502.06755"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>. arXiv:2502.06755.
+    </div>
+    """)
+
+    mo.vstack(
+        [
+            _title,
+            mo.hstack([_steps, _code], widths=[2, 3], gap=3, align="start"),
+            _refs,
+        ],
+        gap=2,
+    )
 
 
 if __name__ == "__main__":
