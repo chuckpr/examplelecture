@@ -1,7 +1,7 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium", layout_file="layouts/lecture.slides.json")
+app = marimo.App(width="medium")
 
 
 @app.cell
@@ -493,11 +493,14 @@ def _(mo):
         f"<text x='{_xr + _bw / 2}' y='{_bottom + 30}' text-anchor='middle' font-size='20' fill='#999'>⋮</text>"
     )
 
-    mo.Html(f"""
-    <svg viewBox='0 0 {_xr + _bw + 60} {_bottom + 50}' style='font-family: monospace; display: block; margin: auto; width: 100%; max-height: 80vh;'>
+    mo.vstack([
+        mo.md("## We want to know what the model *sees*\n\nBut its features are **entangled**: one feature mixes many ideas."),
+        mo.Html(f"""
+    <svg viewBox='0 0 {_xr + _bw + 60} {_bottom + 50}' style='font-family: monospace; display: block; margin: auto; width: 100%; max-height: 65vh;'>
       {_lines}{_hl_lines}{_nodes}{_labels}
     </svg>
-    """)
+    """),
+    ])
 
 
 @app.cell(hide_code=True)
@@ -666,7 +669,7 @@ def _(mo):
       </blockquote>
       <p style="margin:1.2em 0 0 1.2em; font-size:18px; color:#666;">
         Stevens, Chao, Berger-Wolf &amp; Su (2025).
-        <a href="https://arxiv.org/abs/2502.06755"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>
+        <a href="https://arxiv.org/abs/2502.06755" target="_blank"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>
       </p>
     </div>
     """
@@ -815,7 +818,7 @@ def _(mo):
     """)
 
     _code = mo.md(r"""
-    Data: [chuckpr/oxford-pets-clip-sae-latents](https://huggingface.co/datasets/chuckpr/oxford-pets-clip-sae-latents)
+    Data: <a href="https://huggingface.co/datasets/chuckpr/oxford-pets-clip-sae-latents" target="_blank">chuckpr/oxford-pets-clip-sae-latents</a>
 
     ```python
     import polars as pl
@@ -831,8 +834,8 @@ def _(mo):
 
     _refs = mo.md(r"""
     <div style="font-size:13px; color:#777; line-height:1.4;">
-    Images: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet</a> (Parkhi, Vedaldi, Zisserman &amp; Jawahar, 2012).
-    SAE: Stevens, Chao, Berger-Wolf &amp; Su (2025). <a href="https://arxiv.org/abs/2502.06755"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>. arXiv:2502.06755.
+    Images: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/" target="_blank">Oxford-IIIT Pet</a> (Parkhi, Vedaldi, Zisserman &amp; Jawahar, 2012).
+    SAE: Stevens, Chao, Berger-Wolf &amp; Su (2025). <a href="https://arxiv.org/abs/2502.06755" target="_blank"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>. arXiv:2502.06755.
     </div>
     """)
 
@@ -853,7 +856,7 @@ def _(mo):
             mo.image("public/sae_stripes_latent.png", height=560),
             mo.md(
                 '<div style="font-size:13px; color:#777;">Stevens, Chao, Berger-Wolf &amp; Su (2025). '
-                '<a href="https://arxiv.org/abs/2502.06755"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>.</div>'
+                '<a href="https://arxiv.org/abs/2502.06755" target="_blank"><i>Interpretable and Testable Vision Features via Sparse Autoencoders</i></a>.</div>'
             ),
         ],
         align="center",
