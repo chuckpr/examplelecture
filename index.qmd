@@ -5,6 +5,12 @@ title: "Example Lecture"
 ## Pedagogical Approach
 The main idea of this lecture is simple: the internal representations (embeddings) of a deep neural network are a compressed version of the input. To find out which ideas are inside the embeddings, we need to decompress them. A sparse autoencoder learns to decompress, and rewarding sparsity pushes each latent to stand for a single concept.
 
+![](images/sae_diagram.png){fig-alt="A sparse autoencoder reads layer 10 of CLIP, expands it into 24,576 latents such as cat, wet and panic, and rebuilds the input." width="60%" fig-align="center"}
+
+$$
+\text{loss} = \underbrace{\lVert x - \hat{x} \rVert^2}_{\text{reconstruct}} + \lambda \underbrace{\lVert z \rVert_1}_{\text{sparse}}
+$$
+
 How I teach it:
 
 - **Start from what students know.** We begin with tabular data and a familiar `fit` / `predict` workflow, then ask what `X` is when the input is a protein sequence or an image.
